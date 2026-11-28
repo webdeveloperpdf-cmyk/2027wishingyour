@@ -1,0 +1,3361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b071e" />
+  <meta name="description" content="Create and share a magical 3D animated Happy New Year 2027 greeting card with fireworks, sparkling particles, and personalized wishes." />
+  
+  <!-- Open Graph / Social Meta Tags (Static defaults; client-side JS renders dynamic greeting after load) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="✨ Happy New Year 2027 – Magical Wish Maker" />
+  <meta property="og:description" content="Open this special 3D animated New Year 2027 greeting made just for you, or create your own magical wish!" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="✨ Happy New Year 2027 – Magical Wish Maker" />
+  <meta name="twitter:description" content="Create and share your own personalized 3D animated Happy New Year 2027 greeting!" />
+
+  <title>Happy New Year 2027 – Magical Wish Maker</title>
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ffd700'/%3E%3Cstop offset='50%25' stop-color='%23ff4da6'/%3E%3Cstop offset='100%25' stop-color='%237b2cbf'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230b071e'/%3E%3Cpath d='M32 10l5.5 14.5L52 30l-14.5 5.5L32 50l-5.5-14.5L12 30l14.5-5.5z' fill='url(%23g)'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Outfit & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <style>
+    /* ==========================================================================
+       1. CSS VARIABLES & THEME SYSTEM
+       ========================================================================== */
+    :root {
+      --bg-primary: #09061a;
+      --bg-secondary: #150d36;
+      --bg-gradient: radial-gradient(circle at 20% 20%, #241254 0%, #0d0826 50%, #060412 100%);
+      --accent-primary: #ffd700;
+      --accent-secondary: #ff4da6;
+      --accent-tertiary: #9d4edd;
+      --text-main: #ffffff;
+      --text-muted: #c8c2e8;
+      --glass-bg: rgba(255, 255, 255, 0.07);
+      --glass-border: rgba(255, 255, 255, 0.16);
+      --glass-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+      --glow-color: rgba(255, 215, 0, 0.55);
+      --btn-gradient: linear-gradient(135deg, #ffd700 0%, #ff8c00 45%, #ff4da6 100%);
+      --btn-text: #120826;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    /* Theme Overrides */
+    body[data-theme="gold"] {
+      --bg-gradient: radial-gradient(circle at 50% 15%, #38240c 0%, #140b24 55%, #070412 100%);
+      --accent-primary: #ffd700;
+      --accent-secondary: #ff9e00;
+      --accent-tertiary: #ff4da6;
+      --glow-color: rgba(255, 215, 0, 0.65);
+      --btn-gradient: linear-gradient(135deg, #ffe066 0%, #f59f00 50%, #ff5e7e 100%);
+      --btn-text: #180c02;
+    }
+
+    body[data-theme="galaxy"] {
+      --bg-gradient: radial-gradient(circle at 25% 20%, #3c1361 0%, #160a38 50%, #070417 100%);
+      --accent-primary: #c77dff;
+      --accent-secondary: #4cc9f0;
+      --accent-tertiary: #f72585;
+      --glow-color: rgba(199, 125, 255, 0.65);
+      --btn-gradient: linear-gradient(135deg, #9d4edd 0%, #5a189a 50%, #4cc9f0 100%);
+      --btn-text: #ffffff;
+    }
+
+    body[data-theme="pink"] {
+      --bg-gradient: radial-gradient(circle at 75% 20%, #4a1238 0%, #1c092b 55%, #090414 100%);
+      --accent-primary: #ff70a6;
+      --accent-secondary: #ffd166;
+      --accent-tertiary: #ff0a54;
+      --glow-color: rgba(255, 112, 166, 0.65);
+      --btn-gradient: linear-gradient(135deg, #ff477e 0%, #ff85a1 50%, #ffd166 100%);
+      --btn-text: #1f0514;
+    }
+
+    body[data-theme="royal"] {
+      --bg-gradient: radial-gradient(circle at 50% 10%, #102a5c 0%, #110b36 55%, #050414 100%);
+      --accent-primary: #48bfe3;
+      --accent-secondary: #ffd700;
+      --accent-tertiary: #7209b7;
+      --glow-color: rgba(72, 191, 227, 0.65);
+      --btn-gradient: linear-gradient(135deg, #4ea8de 0%, #5e60ce 50%, #ffd700 100%);
+      --btn-text: #070b1e;
+    }
+
+    body[data-theme="neon"] {
+      --bg-gradient: radial-gradient(circle at 30% 25%, #2b0945 0%, #091936 55%, #04030d 100%);
+      --accent-primary: #00f5d4;
+      --accent-secondary: #ff007f;
+      --accent-tertiary: #fee440;
+      --glow-color: rgba(0, 245, 212, 0.65);
+      --btn-gradient: linear-gradient(135deg, #00f5d4 0%, #00bbf9 50%, #ff007f 100%);
+      --btn-text: #060918;
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE STYLES
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg-primary);
+      background-image: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--text-main);
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      line-height: 1.55;
+      transition: background 0.6s ease;
+      padding-top: var(--safe-top);
+      padding-bottom: var(--safe-bottom);
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+      outline: 2px solid var(--accent-primary);
+      outline-offset: 2px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ==========================================================================
+       3. LOADING SCREEN
+       ========================================================================== */
+    #loading-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: radial-gradient(circle at center, #1e0e47 0%, #080517 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      transition: opacity 0.55s ease, visibility 0.55s ease;
+    }
+
+    #loading-screen.fade-out {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loader-year {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(3.5rem, 14vw, 6rem);
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      background: linear-gradient(135deg, #ffd700, #ff4da6, #9d4edd, #ffd700);
+      background-size: 300% 300%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: gradientShift 3s ease infinite, pulseFloat 2s ease-in-out infinite;
+      filter: drop-shadow(0 0 24px rgba(255, 215, 0, 0.45));
+    }
+
+    .loader-subtitle {
+      margin-top: 8px;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .loader-bar-track {
+      width: min(260px, 75vw);
+      height: 6px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      margin-top: 22px;
+      overflow: hidden;
+    }
+
+    .loader-bar-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #ffd700, #ff4da6, #9d4edd);
+      border-radius: 999px;
+      transition: width 0.25s ease-out;
+    }
+
+    /* ==========================================================================
+       4. BACKGROUND CANVAS & MAGICAL PARTICLES
+       ========================================================================== */
+    #fireworks-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    #ambient-stars {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .ambient-star {
+      position: absolute;
+      border-radius: 50%;
+      background: #fff;
+      opacity: 0.2;
+      animation: twinkle var(--dur, 4s) ease-in-out infinite alternate;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.15; transform: scale(0.8) translateY(0px); }
+      100% { opacity: 0.85; transform: scale(1.25) translateY(-10px); }
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes pulseFloat {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-6px) scale(1.03); }
+    }
+
+    /* ==========================================================================
+       5. APP SHELL & TOP BAR (MOBILE-FIRST APP FEEL)
+       ========================================================================== */
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 14px 16px 40px;
+      display: flex;
+      flex-direction: column;
+      min-height: 100dvh;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 8px 12px;
+      background: rgba(13, 9, 36, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      border-radius: 999px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      position: sticky;
+      top: calc(10px + var(--safe-top));
+      z-index: 50;
+    }
+
+    .brand-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--accent-primary);
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand-pill i {
+      font-size: 0.98rem;
+      filter: drop-shadow(0 0 8px var(--glow-color));
+    }
+
+    .top-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .icon-chip {
+      height: 34px;
+      min-width: 34px;
+      padding: 0 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text-main);
+      font-size: 0.76rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: transform 0.18s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .icon-chip:hover, .icon-chip:active {
+      background: rgba(255, 255, 255, 0.16);
+      transform: scale(0.97);
+    }
+
+    .icon-chip.active {
+      background: rgba(255, 215, 0, 0.18);
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+    }
+
+    /* Large Top Bar Instagram Button */
+    .top-instagram-chip {
+      height: 40px;
+      padding: 0 15px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+      color: #ffffff;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 0.88rem;
+      letter-spacing: 0.02em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      box-shadow: 0 4px 18px rgba(220, 39, 67, 0.55);
+      transition: transform 0.18s ease, filter 0.2s ease;
+    }
+
+    .top-instagram-chip:hover {
+      filter: brightness(1.08);
+      transform: scale(1.04);
+    }
+
+    .top-instagram-chip:active {
+      transform: scale(0.96);
+    }
+
+    .top-instagram-chip i {
+      font-size: 1.05rem;
+    }
+
+    /* ==========================================================================
+       6. GLASSMORPHISM CARDS, BUTTONS & AD SLOTS
+       ========================================================================== */
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: 22px 18px;
+      box-shadow: var(--glass-shadow);
+      margin-bottom: 18px;
+      transition: transform 0.25s ease, border-color 0.3s ease;
+    }
+
+    .ad-slot-card {
+      background: rgba(255, 255, 255, 0.045);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      max-width: 100%;
+    }
+
+    .ad-slot-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      opacity: 0.7;
+      margin-bottom: 6px;
+      align-self: flex-start;
+    }
+
+    .ad-slot-body {
+      width: 100%;
+      max-width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .ad-slot-body iframe {
+      max-width: 100% !important;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-main);
+    }
+
+    .card-title i {
+      color: var(--accent-primary);
+    }
+
+    .btn-primary {
+      width: 100%;
+      min-height: 52px;
+      padding: 14px 22px;
+      border-radius: 999px;
+      background: var(--btn-gradient);
+      background-size: 200% 200%;
+      color: var(--btn-text);
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.02em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 8px 26px var(--glow-color);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      animation: gradientShift 4s ease infinite;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px var(--glow-color);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    /* High-Visibility Attractive CTA Button for "Create My Wish & Share Link" */
+    .btn-create-wish-hero {
+      position: relative;
+      overflow: hidden;
+      min-height: 60px;
+      padding: 15px 22px;
+      font-size: 1.12rem;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      border: 2px solid rgba(255, 255, 255, 0.65);
+      box-shadow:
+        0 10px 30px var(--glow-color),
+        0 0 0 4px rgba(255, 215, 0, 0.22);
+      animation: gradientShift 3.2s ease infinite, ctaAttentionPulse 2.1s ease-in-out infinite;
+    }
+
+    .btn-create-wish-hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -85%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(
+        115deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.65) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      transform: skewX(-22deg);
+      animation: ctaShineSweep 2.6s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .cta-badge-pill {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(12, 6, 32, 0.85);
+      color: #ffd700;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+      flex-shrink: 0;
+    }
+
+    @keyframes ctaAttentionPulse {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow:
+          0 10px 28px var(--glow-color),
+          0 0 0 3px rgba(255, 215, 0, 0.24);
+      }
+      50% {
+        transform: scale(1.022);
+        box-shadow:
+          0 14px 38px var(--glow-color),
+          0 0 0 8px rgba(255, 215, 0, 0.08);
+      }
+    }
+
+    @keyframes ctaShineSweep {
+      0% { left: -85%; }
+      55%, 100% { left: 135%; }
+    }
+
+    .btn-secondary {
+      min-height: 46px;
+      padding: 11px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 0.92rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.2s ease, transform 0.18s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .btn-secondary:active {
+      transform: scale(0.97);
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* ==========================================================================
+       7. HERO & COUNTDOWN SECTION
+       ========================================================================== */
+    .hero-section {
+      text-align: center;
+      padding: 8px 4px 14px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 215, 0, 0.14);
+      border: 1px solid rgba(255, 215, 0, 0.35);
+      color: var(--accent-primary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.1rem, 8.5vw, 3.3rem);
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 10px;
+      background: linear-gradient(135deg, #ffffff 10%, var(--accent-primary) 50%, var(--accent-secondary) 90%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 4px 18px rgba(0, 0, 0, 0.4));
+    }
+
+    .hero-subtitle {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      max-width: 500px;
+      margin: 0 auto 18px;
+    }
+
+    /* Countdown Timer */
+    .countdown-wrap {
+      background: rgba(10, 6, 28, 0.55);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      padding: 14px 12px;
+      margin-bottom: 18px;
+    }
+
+    .countdown-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .time-box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 10px 4px;
+    }
+
+    .time-val {
+      display: block;
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(1.35rem, 5vw, 1.85rem);
+      font-weight: 800;
+      color: var(--accent-primary);
+      line-height: 1.1;
+      text-shadow: 0 0 14px var(--glow-color);
+    }
+
+    .time-unit {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-top: 3px;
+      letter-spacing: 0.05em;
+    }
+
+    /* ==========================================================================
+       8. 3D ANIMATED NAME & GREETING STAGE
+       ========================================================================== */
+    .greeting-stage {
+      position: relative;
+      text-align: center;
+      padding: 28px 16px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.1) 0%, rgba(15, 10, 40, 0.65) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55), inset 0 0 30px rgba(255, 255, 255, 0.05);
+      overflow: hidden;
+      perspective: 900px;
+      margin-bottom: 18px;
+    }
+
+    .stage-sparkle-ring {
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--glow-color) 0%, transparent 70%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      opacity: 0.35;
+      pointer-events: none;
+      animation: pulseGlow 3.5s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { transform: translate(-50%, -50%) scale(0.95); opacity: 0.3; }
+      50% { transform: translate(-50%, -50%) scale(1.18); opacity: 0.55; }
+    }
+
+    .stage-eyebrow {
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-secondary);
+      margin-bottom: 8px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* 3D Typography Container */
+    .name-3d-wrapper {
+      position: relative;
+      z-index: 2;
+      margin: 10px 0 14px;
+      transform-style: preserve-3d;
+      animation: float3D 4.5s ease-in-out infinite;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+    }
+
+    @keyframes float3D {
+      0%, 100% { transform: rotateX(6deg) rotateY(-4deg) translateY(0px); }
+      50% { transform: rotateX(-4deg) rotateY(5deg) translateY(-6px); }
+    }
+
+    .name-3d-text {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 900;
+      font-size: clamp(2.1rem, 9.5vw, 3.8rem);
+      line-height: 1.15;
+      color: #ffffff;
+      text-shadow:
+        0 1px 0 #d9d9d9,
+        0 2px 0 #bfbfbf,
+        0 3px 0 #a6a6a6,
+        0 4px 0 #8c8c8c,
+        0 5px 0 #737373,
+        0 6px 12px rgba(0, 0, 0, 0.65),
+        0 0 24px var(--glow-color),
+        0 0 42px var(--accent-secondary);
+      display: inline-block;
+    }
+
+    .name-3d-text.is-long {
+      font-size: clamp(1.6rem, 6.8vw, 2.6rem);
+    }
+
+    .char-reveal {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(22px) scale(0.75) rotateX(-35deg);
+      animation: charPopIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes charPopIn {
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1) rotateX(0deg);
+      }
+    }
+
+    .stage-year-banner {
+      position: relative;
+      z-index: 2;
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(1.35rem, 5.2vw, 1.9rem);
+      font-weight: 800;
+      color: var(--accent-primary);
+      text-shadow: 0 0 16px var(--glow-color);
+      margin-bottom: 12px;
+      opacity: 0;
+      animation: fadeSlideUp 0.8s ease 0.35s forwards;
+    }
+
+    .stage-message {
+      position: relative;
+      z-index: 2;
+      font-size: 1.02rem;
+      line-height: 1.65;
+      color: #f4f1ff;
+      white-space: pre-line;
+      max-width: 520px;
+      margin: 0 auto 14px;
+      opacity: 0;
+      animation: fadeSlideUp 0.85s ease 0.55s forwards;
+    }
+
+    .stage-signature {
+      position: relative;
+      z-index: 2;
+      font-size: 0.88rem;
+      color: var(--accent-primary);
+      font-weight: 600;
+      opacity: 0;
+      animation: fadeSlideUp 0.85s ease 0.75s forwards;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Fullscreen Celebration Mode */
+    body.celebration-fullscreen {
+      overflow: hidden;
+    }
+
+    body.celebration-fullscreen .app-shell {
+      max-width: 100%;
+      padding: 0;
+    }
+
+    body.celebration-fullscreen .top-bar,
+    body.celebration-fullscreen #home-view,
+    body.celebration-fullscreen #editor-card,
+    body.celebration-fullscreen #share-card,
+    body.celebration-fullscreen #history-card,
+    body.celebration-fullscreen .app-footer,
+    body.celebration-fullscreen .greeting-actions-bar,
+    body.celebration-fullscreen .ad-slot-card,
+    body.celebration-fullscreen .bottom-settings-wrap {
+      display: none !important;
+    }
+
+    body.celebration-fullscreen #greeting-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      margin: 0;
+      border-radius: 0;
+      border: none;
+      background: radial-gradient(circle at center, rgba(20, 12, 52, 0.55) 0%, rgba(5, 3, 15, 0.78) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 20px;
+    }
+
+    #exit-fullscreen-btn {
+      position: fixed;
+      top: calc(16px + var(--safe-top));
+      right: 16px;
+      z-index: 600;
+      background: rgba(15, 10, 40, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      backdrop-filter: blur(12px);
+    }
+
+    body.celebration-fullscreen #exit-fullscreen-btn {
+      display: inline-flex;
+    }
+
+    /* ==========================================================================
+       9. FORM INPUTS, TEMPLATE SELECTOR & PRESETS
+       ========================================================================== */
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 7px;
+    }
+
+    .char-counter {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .input-field {
+      width: 100%;
+      background: rgba(8, 5, 24, 0.65);
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius-sm);
+      padding: 13px 14px;
+      font-size: 1rem;
+      color: #ffffff;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .input-field::placeholder {
+      color: rgba(200, 194, 232, 0.45);
+    }
+
+    .input-field:focus {
+      outline: none;
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.18);
+    }
+
+    textarea.input-field {
+      min-height: 92px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .error-text {
+      color: #ff6b8b;
+      font-size: 0.82rem;
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Template Selector Grid */
+    .template-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (min-width: 520px) {
+      .template-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .template-card {
+      position: relative;
+      text-align: left;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1.5px solid rgba(255, 255, 255, 0.12);
+      transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .template-card:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .template-card.selected {
+      border-color: var(--accent-primary);
+      background: rgba(255, 215, 0, 0.12);
+      box-shadow: 0 0 18px rgba(255, 215, 0, 0.22);
+    }
+
+    .template-swatch {
+      width: 100%;
+      height: 26px;
+      border-radius: 8px;
+    }
+
+    .template-name {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #fff;
+    }
+
+    .template-desc {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    /* Firework Style Pills */
+    .pill-scroll {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .style-pill {
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+    }
+
+    .style-pill.selected {
+      background: var(--accent-primary);
+      color: #120826;
+      border-color: var(--accent-primary);
+      box-shadow: 0 4px 14px var(--glow-color);
+    }
+
+    /* Message Presets */
+    .preset-chips {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+      scrollbar-width: none;
+    }
+
+    .preset-chips::-webkit-scrollbar {
+      display: none;
+    }
+
+    .preset-chip {
+      flex: 0 0 auto;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--text-main);
+    }
+
+    .preset-chip:hover {
+      border-color: var(--accent-primary);
+    }
+
+    /* ==========================================================================
+       10. SHARING PANEL & SOCIAL BUTTONS
+       ========================================================================== */
+    .share-link-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(6, 4, 18, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      margin-bottom: 12px;
+    }
+
+    .share-link-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--accent-primary);
+      font-size: 0.82rem;
+      outline: none;
+      min-width: 0;
+    }
+
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    @media (min-width: 480px) {
+      .social-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .social-btn {
+      min-height: 46px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      color: #fff;
+      transition: transform 0.18s ease, filter 0.2s ease;
+    }
+
+    .social-btn:hover {
+      filter: brightness(1.1);
+      transform: translateY(-2px);
+    }
+
+    .social-btn.whatsapp { background: #25D366; color: #071e0f; }
+    .social-btn.facebook { background: #1877F2; }
+    .social-btn.telegram { background: #229ED9; }
+    .social-btn.x-twitter { background: #14171A; border: 1px solid rgba(255,255,255,0.2); }
+
+    .notice-banner {
+      background: rgba(255, 215, 0, 0.1);
+      border: 1px solid rgba(255, 215, 0, 0.28);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .notice-banner i {
+      color: var(--accent-primary);
+      margin-top: 2px;
+    }
+
+    /* ==========================================================================
+       11. RECENT WISHES & AUDIO DRAWER
+       ========================================================================== */
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .history-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .history-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .history-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--accent-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .history-meta {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .audio-panel {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      margin-bottom: 16px;
+    }
+
+    .audio-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .audio-controls-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .volume-slider {
+      width: 76px;
+      accent-color: var(--accent-primary);
+    }
+
+    /* ==========================================================================
+       12. PIN-PROTECTED SETTINGS MODAL & 1-MINUTE PERSISTENT POP MESSAGE
+       ========================================================================== */
+    .bottom-settings-wrap {
+      display: flex;
+      justify-content: center;
+      margin-top: 4px;
+      margin-bottom: 12px;
+    }
+
+    .settings-trigger-btn {
+      min-height: 44px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: var(--text-main);
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.18s ease;
+    }
+
+    .settings-trigger-btn:hover {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+    }
+
+    .settings-trigger-btn:active {
+      transform: scale(0.97);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 8500;
+      background: rgba(5, 3, 18, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .persistent-insta-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 8800;
+      background: rgba(5, 3, 18, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .persistent-insta-card {
+      width: min(100%, 420px);
+      text-align: center;
+      background: linear-gradient(165deg, rgba(36, 16, 72, 0.97) 0%, rgba(11, 7, 30, 0.99) 100%);
+      border: 2px solid rgba(255, 77, 166, 0.55);
+      border-radius: var(--radius-lg);
+      padding: 26px 20px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.78), 0 0 36px rgba(220, 39, 67, 0.35);
+      animation: toastIn 0.28s ease forwards;
+    }
+
+    .insta-pop-icon-ring {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.1rem;
+      color: #ffffff;
+      box-shadow: 0 10px 28px rgba(220, 39, 67, 0.5);
+    }
+
+    .insta-pop-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .insta-pop-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .insta-pop-btn {
+      width: 100%;
+      min-height: 54px;
+      padding: 14px 22px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+      color: #ffffff;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.02em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: 1.5px solid rgba(255, 255, 255, 0.5);
+      box-shadow: 0 8px 26px rgba(220, 39, 67, 0.55);
+      transition: transform 0.18s ease, filter 0.2s ease;
+    }
+
+    .insta-pop-btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-2px);
+    }
+
+    .insta-pop-btn:active {
+      transform: scale(0.98);
+    }
+
+    .modal-dialog {
+      width: min(100%, 440px);
+      background: linear-gradient(165deg, rgba(28, 18, 66, 0.96) 0%, rgba(11, 7, 30, 0.98) 100%);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: 22px 18px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+      animation: toastIn 0.22s ease forwards;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .modal-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--accent-primary);
+    }
+
+    .pin-input {
+      text-align: center;
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: 0.35em;
+    }
+
+    /* ==========================================================================
+       13. TOAST FEEDBACK & FOOTER
+       ========================================================================== */
+    #toast-container {
+      position: fixed;
+      bottom: calc(20px + var(--safe-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9000;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: min(92vw, 400px);
+      pointer-events: none;
+    }
+
+    .toast {
+      background: rgba(18, 12, 46, 0.95);
+      border: 1px solid var(--accent-primary);
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: toastIn 0.25s ease forwards;
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .app-footer {
+      margin-top: auto;
+      text-align: center;
+      padding: 10px 8px 8px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .local-stats-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 8px;
+      font-size: 0.76rem;
+    }
+
+    /* Reduced Motion Accessibility */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .name-3d-wrapper {
+        animation: none;
+      }
+      .char-reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body data-theme="gold">
+
+  <!-- ========================================================================
+       LOADING SCREEN
+       ======================================================================== -->
+  <div id="loading-screen" role="status" aria-live="polite">
+    <div class="loader-year">2027</div>
+    <div class="loader-subtitle" data-i18n="loadingText">Preparing Magical Celebration...</div>
+    <div class="loader-bar-track">
+      <div class="loader-bar-fill" id="loader-bar-fill"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       BACKGROUND FIREWORKS CANVAS & AMBIENT STARS
+       ======================================================================== -->
+  <canvas id="fireworks-canvas" aria-hidden="true"></canvas>
+  <div id="ambient-stars" aria-hidden="true"></div>
+
+  <!-- Fullscreen Mode Exit Button -->
+  <button type="button" id="exit-fullscreen-btn" aria-label="Exit full-screen celebration">
+    <i class="fa-solid fa-compress"></i>
+    <span data-i18n="exitFullscreen">Exit Full Screen</span>
+  </button>
+
+  <!-- ========================================================================
+       MAIN APPLICATION SHELL
+       ======================================================================== -->
+  <div class="app-shell">
+
+    <!-- Sticky App Top Bar -->
+    <header class="top-bar">
+      <a href="#top" class="brand-pill" id="brand-home-btn" aria-label="New Year 2027 Wish Maker Home">
+        <i class="fa-solid fa-wand-magic-sparkles"></i>
+        <span>2027 Wishes</span>
+      </a>
+
+      <div class="top-controls">
+        <!-- Large Top Instagram Button -->
+        <button type="button" class="top-instagram-chip" id="public-instagram-btn" aria-label="Instagram">
+          <i class="fa-brands fa-instagram"></i>
+          <span>Instagram</span>
+        </button>
+
+        <button type="button" class="icon-chip" id="top-music-btn" aria-label="Toggle celebration music">
+          <i class="fa-solid fa-music" id="top-music-icon"></i>
+          <span id="top-music-label" data-i18n="musicOff">Music</span>
+        </button>
+
+        <button type="button" class="icon-chip" id="lang-toggle-btn" aria-label="Switch language between English and Hindi">
+          <i class="fa-solid fa-language"></i>
+          <span id="lang-label">हिन्दी</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Music & Audio Player Bar -->
+    <section class="audio-panel" aria-label="Celebration Music Controls">
+      <div class="audio-status">
+        <i class="fa-solid fa-volume-high" id="audio-status-icon" style="color: var(--accent-primary);"></i>
+        <span id="audio-status-text" data-i18n="audioReady">Tap Play for Festive Music</span>
+      </div>
+      <div class="audio-controls-right">
+        <button type="button" class="icon-chip" id="audio-play-btn">
+          <i class="fa-solid fa-play" id="audio-play-icon"></i>
+          <span id="audio-play-text" data-i18n="playBtn">Play</span>
+        </button>
+        <button type="button" class="icon-chip" id="audio-mute-btn" aria-label="Mute or unmute audio">
+          <i class="fa-solid fa-volume-xmark" id="audio-mute-icon"></i>
+        </button>
+        <input type="range" id="audio-volume" class="volume-slider" min="0" max="1" step="0.05" value="0.65" aria-label="Music volume" />
+      </div>
+    </section>
+
+    <!-- AD SLOT 1: 320x50 Banner -->
+    <div class="ad-slot-card" aria-label="Sponsored Banner">
+      <span class="ad-slot-label">Sponsored</span>
+      <div class="ad-slot-body">
+        <script>
+          atOptions = {
+            'key' : 'a91f08fd765a6a1166ff715f43e6512f',
+            'format' : 'iframe',
+            'height' : 50,
+            'width' : 320,
+            'params' : {}
+          };
+        </script>
+        <script data-cfasync="false" src="https://bicea.org/22/a91f08fd765a6a1166ff715f43e6512f"></script>
+      </div>
+    </div>
+
+    <!-- ======================================================================
+         HERO & COUNTDOWN SECTION (HOME VIEW)
+         ====================================================================== -->
+    <section id="home-view" class="hero-section">
+      <div class="hero-badge">
+        <i class="fa-solid fa-sparkles"></i>
+        <span data-i18n="heroBadge">Magical 3D Greeting Creator</span>
+      </div>
+      <h1 class="hero-title" data-i18n="heroTitle">Happy New Year 2027</h1>
+      <p class="hero-subtitle" data-i18n="heroSubtitle">
+        Craft a dazzling 3D animated New Year greeting with your name, glowing fireworks, and heartfelt wishes to share with loved ones.
+      </p>
+
+      <!-- Live Countdown Timer to Jan 1, 2027 (Local Device Time) -->
+      <div class="countdown-wrap" aria-label="Countdown to January 1, 2027">
+        <div class="countdown-label">
+          <i class="fa-regular fa-clock"></i>
+          <span id="countdown-heading" data-i18n="countdownTitle">Countdown to Jan 1, 2027 (Local Time)</span>
+        </div>
+        <div class="countdown-grid" id="countdown-grid">
+          <div class="time-box">
+            <span class="time-val" id="cd-days">00</span>
+            <span class="time-unit" data-i18n="days">Days</span>
+          </div>
+          <div class="time-box">
+            <span class="time-val" id="cd-hours">00</span>
+            <span class="time-unit" data-i18n="hours">Hours</span>
+          </div>
+          <div class="time-box">
+            <span class="time-val" id="cd-minutes">00</span>
+            <span class="time-unit" data-i18n="minutes">Minutes</span>
+          </div>
+          <div class="time-box">
+            <span class="time-val" id="cd-seconds">00</span>
+            <span class="time-unit" data-i18n="seconds">Seconds</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         GREETING & LIVE PREVIEW STAGE (3D NAME + FIREWORKS + MESSAGE)
+         ====================================================================== -->
+    <section id="greeting-stage" class="greeting-stage" aria-live="polite">
+      <div class="stage-sparkle-ring"></div>
+      <div class="stage-eyebrow" id="stage-eyebrow" data-i18n="livePreviewBadge">✨ Live Magical Preview ✨</div>
+
+      <div class="name-3d-wrapper">
+        <div class="name-3d-text" id="stage-name-3d">Your Name</div>
+      </div>
+
+      <div class="stage-year-banner" data-i18n="wishesYouBanner">Wishes You a Happy New Year 2027!</div>
+
+      <p class="stage-message" id="stage-message">
+        May this New Year bring happiness, success, love, peace, and countless beautiful moments into your life.
+      </p>
+
+      <div class="stage-signature" id="stage-signature">— Sent with warm wishes for 2027</div>
+    </section>
+
+    <!-- Action Controls Below Greeting Stage -->
+    <div class="glass-card greeting-actions-bar" style="padding: 14px;">
+      <div class="btn-row">
+        <button type="button" class="btn-secondary" id="replay-anim-btn">
+          <i class="fa-solid fa-rotate-right"></i>
+          <span data-i18n="replayBtn">Replay Animation</span>
+        </button>
+        <button type="button" class="btn-secondary" id="fullscreen-btn">
+          <i class="fa-solid fa-expand"></i>
+          <span data-i18n="fullscreenBtn">Full Screen</span>
+        </button>
+      </div>
+      <button type="button" class="btn-primary hidden" id="create-own-wish-btn" style="margin-top: 10px;">
+        <i class="fa-solid fa-wand-sparkles"></i>
+        <span data-i18n="createOwnBtn">Create Your Own Wish</span>
+      </button>
+    </div>
+
+    <!-- AD SLOT 2: 468x60 Banner -->
+    <div class="ad-slot-card" aria-label="Sponsored Banner">
+      <span class="ad-slot-label">Sponsored</span>
+      <div class="ad-slot-body">
+        <script>
+          atOptions = {
+            'key' : 'd55fb8d253407b860a1a3fa829db396f',
+            'format' : 'iframe',
+            'height' : 60,
+            'width' : 468,
+            'params' : {}
+          };
+        </script>
+        <script data-cfasync="false" src="https://bicea.org/22/d55fb8d253407b860a1a3fa829db396f"></script>
+      </div>
+    </div>
+
+    <!-- ======================================================================
+         WISH EDITOR CARD (CUSTOMIZE NAME, TEMPLATE, FIREWORKS, MESSAGE)
+         ====================================================================== -->
+    <section id="editor-card" class="glass-card" aria-label="Create Your Personalized Wish">
+      <div class="card-header">
+        <h2 class="card-title">
+          <i class="fa-solid fa-pen-nib"></i>
+          <span data-i18n="editorTitle">Personalize Your 2027 Wish</span>
+        </h2>
+      </div>
+
+      <!-- 1. Sender Name Input -->
+      <div class="form-group">
+        <label class="form-label" for="sender-name-input">
+          <span data-i18n="nameLabel">Your Name (Supports English & हिन्दी)</span>
+          <span class="char-counter" id="name-char-count">0 / 32</span>
+        </label>
+        <input
+          type="text"
+          id="sender-name-input"
+          class="input-field"
+          maxlength="32"
+          autocomplete="name"
+          placeholder="e.g., Aarav Sharma / आरव शर्मा"
+        />
+        <div class="error-text hidden" id="name-error-msg">
+          <i class="fa-solid fa-circle-exclamation"></i>
+          <span id="name-error-text">Please enter your name to create a wish.</span>
+        </div>
+      </div>
+
+      <!-- 2. Premium Theme Template Selector -->
+      <div class="form-group">
+        <div class="form-label">
+          <span data-i18n="templateLabel">Choose Celebration Theme</span>
+        </div>
+        <div class="template-grid" id="template-grid" role="radiogroup" aria-label="Celebration Theme Templates">
+          <button type="button" class="template-card selected" data-template="gold" role="radio" aria-checked="true">
+            <div class="template-swatch" style="background: linear-gradient(135deg, #ffd700, #ff8c00, #2b1804);"></div>
+            <div class="template-name" data-i18n="tplGold">Magical Gold</div>
+            <div class="template-desc" data-i18n="tplGoldDesc">Warm royal sparkle</div>
+          </button>
+
+          <button type="button" class="template-card" data-template="galaxy" role="radio" aria-checked="false">
+            <div class="template-swatch" style="background: linear-gradient(135deg, #9d4edd, #4cc9f0, #160a38);"></div>
+            <div class="template-name" data-i18n="tplGalaxy">Purple Galaxy</div>
+            <div class="template-desc" data-i18n="tplGalaxyDesc">Cosmic nebula glow</div>
+          </button>
+
+          <button type="button" class="template-card" data-template="pink" role="radio" aria-checked="false">
+            <div class="template-swatch" style="background: linear-gradient(135deg, #ff477e, #ffd166, #380928);"></div>
+            <div class="template-name" data-i18n="tplPink">Pink Celebration</div>
+            <div class="template-desc" data-i18n="tplPinkDesc">Joyful festive rose</div>
+          </button>
+
+          <button type="button" class="template-card" data-template="royal" role="radio" aria-checked="false">
+            <div class="template-swatch" style="background: linear-gradient(135deg, #48bfe3, #ffd700, #0c1f47);"></div>
+            <div class="template-name" data-i18n="tplRoyal">Royal Fireworks</div>
+            <div class="template-desc" data-i18n="tplRoyalDesc">Midnight sapphire</div>
+          </button>
+
+          <button type="button" class="template-card" data-template="neon" role="radio" aria-checked="false">
+            <div class="template-swatch" style="background: linear-gradient(135deg, #00f5d4, #ff007f, #09061f);"></div>
+            <div class="template-name" data-i18n="tplNeon">Neon Dreams</div>
+            <div class="template-desc" data-i18n="tplNeonDesc">Electric cyber party</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- 3. Fireworks Style Selector -->
+      <div class="form-group">
+        <div class="form-label">
+          <span data-i18n="fireworkStyleLabel">Fireworks Explosion Style</span>
+        </div>
+        <div class="pill-scroll" id="firework-style-group">
+          <button type="button" class="style-pill selected" data-fw="classic" data-i18n="fwClassic">Classic Burst</button>
+          <button type="button" class="style-pill" data-fw="fountain" data-i18n="fwFountain">Golden Fountain</button>
+          <button type="button" class="style-pill" data-fw="colorful" data-i18n="fwColorful">Colorful Explosion</button>
+          <button type="button" class="style-pill" data-fw="starburst" data-i18n="fwStarburst">Starburst</button>
+          <button type="button" class="style-pill" data-fw="glitter" data-i18n="fwGlitter">Magical Glitter</button>
+        </div>
+      </div>
+
+      <!-- 4. Custom Greeting Message & Presets -->
+      <div class="form-group">
+        <label class="form-label" for="custom-message-input">
+          <span data-i18n="messageLabel">New Year Greeting Message</span>
+          <span class="char-counter" id="msg-char-count">0 / 220</span>
+        </label>
+
+        <div class="preset-chips" id="preset-chips">
+          <button type="button" class="preset-chip" data-preset="classic" data-i18n="presetClassic">Heartfelt Classic</button>
+          <button type="button" class="preset-chip" data-preset="family" data-i18n="presetFamily">Family & Love</button>
+          <button type="button" class="preset-chip" data-preset="success" data-i18n="presetSuccess">Success & Dreams</button>
+          <button type="button" class="preset-chip" data-preset="hindi" data-i18n="presetHindi">हिन्दी शुभकामना</button>
+        </div>
+
+        <textarea
+          id="custom-message-input"
+          class="input-field"
+          maxlength="220"
+          placeholder="Write your heartfelt New Year 2027 message..."
+        ></textarea>
+        <div class="error-text hidden" id="msg-error-msg">
+          <i class="fa-solid fa-circle-exclamation"></i>
+          <span id="msg-error-text">Please enter a greeting message.</span>
+        </div>
+      </div>
+
+      <!-- High-Visibility Primary Call to Action -->
+      <button type="button" class="btn-primary btn-create-wish-hero" id="generate-wish-btn">
+        <i class="fa-solid fa-wand-magic-sparkles"></i>
+        <span data-i18n="createWishBtn">Create My Wish & Share Link</span>
+        <span class="cta-badge-pill" data-i18n="tapHereBadge">✨ Tap Here</span>
+      </button>
+    </section>
+
+    <!-- AD SLOT 3: 300x250 Medium Rectangle Banner -->
+    <div class="ad-slot-card" aria-label="Sponsored Ad">
+      <span class="ad-slot-label">Sponsored</span>
+      <div class="ad-slot-body">
+        <script>
+          atOptions = {
+            'key' : '8e6746059e05c9182508a77b05bd5b93',
+            'format' : 'iframe',
+            'height' : 250,
+            'width' : 300,
+            'params' : {}
+          };
+        </script>
+        <script data-cfasync="false" src="https://bicea.org/22/8e6746059e05c9182508a77b05bd5b93"></script>
+      </div>
+    </div>
+
+    <!-- ======================================================================
+         SHARING SECTION (APPEARS AFTER CREATING OR VIEWING A WISH)
+         ====================================================================== -->
+    <section id="share-card" class="glass-card hidden" aria-label="Share Your Personalized Wish">
+      <div class="card-header">
+        <h2 class="card-title">
+          <i class="fa-solid fa-share-nodes"></i>
+          <span data-i18n="shareTitle">Share Your Magical Link</span>
+        </h2>
+      </div>
+
+      <div class="share-link-box">
+        <input type="text" id="generated-url-input" class="share-link-input" readonly aria-label="Generated shareable link" />
+        <button type="button" class="icon-chip active" id="copy-link-btn">
+          <i class="fa-regular fa-copy"></i>
+          <span data-i18n="copyBtn">Copy</span>
+        </button>
+      </div>
+
+      <div class="social-grid">
+        <button type="button" class="social-btn whatsapp" id="share-whatsapp-btn">
+          <i class="fa-brands fa-whatsapp"></i>
+          <span>WhatsApp</span>
+        </button>
+        <button type="button" class="social-btn facebook" id="share-facebook-btn">
+          <i class="fa-brands fa-facebook"></i>
+          <span>Facebook</span>
+        </button>
+        <button type="button" class="social-btn telegram" id="share-telegram-btn">
+          <i class="fa-brands fa-telegram"></i>
+          <span>Telegram</span>
+        </button>
+        <button type="button" class="social-btn x-twitter" id="share-x-btn">
+          <i class="fa-brands fa-x-twitter"></i>
+          <span>Post on X</span>
+        </button>
+      </div>
+
+      <button type="button" class="btn-secondary" id="native-share-btn" style="width: 100%; margin-bottom: 8px;">
+        <i class="fa-solid fa-arrow-up-from-bracket"></i>
+        <span data-i18n="moreShareBtn">More Sharing Options</span>
+      </button>
+
+      <!-- File protocol warning if opened locally -->
+      <div class="notice-banner hidden" id="file-protocol-warning">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        <span data-i18n="fileProtocolNote">
+          You are viewing this file locally (file://). Upload index.html to static hosting (InfinityFree, GitHub Pages, Netlify) so friends can open your link online.
+        </span>
+      </div>
+
+      <!-- Privacy Notice -->
+      <div class="notice-banner">
+        <i class="fa-solid fa-shield-halved"></i>
+        <span data-i18n="privacyNote">
+          Privacy Note: Your name, theme, and message are encoded directly inside the share link URL so no server is needed. Avoid entering sensitive private details.
+        </span>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         RECENTLY CREATED WISHES (LOCAL DEVICE STORAGE ONLY)
+         ====================================================================== -->
+    <section id="history-card" class="glass-card" aria-label="Recently Created Wishes on This Device">
+      <div class="card-header">
+        <h2 class="card-title">
+          <i class="fa-solid fa-clock-rotate-left"></i>
+          <span data-i18n="recentTitle">Recent Wishes (This Device)</span>
+        </h2>
+        <button type="button" class="icon-chip" id="clear-history-btn" aria-label="Clear saved local wishes">
+          <i class="fa-solid fa-trash-can"></i>
+          <span data-i18n="clearBtn">Clear</span>
+        </button>
+      </div>
+      <div class="history-list" id="history-list">
+        <!-- Populated safely via JS -->
+      </div>
+    </section>
+
+    <!-- AD SLOT 4: Script Ad -->
+    <div class="ad-slot-card" aria-label="Sponsored">
+      <span class="ad-slot-label">Sponsored</span>
+      <div class="ad-slot-body">
+        <script data-cfasync="false" src="https://bicea.org/14/eacea62e05123621c3ef01b50b2d51de"></script>
+      </div>
+    </div>
+
+    <!-- Bottom Settings Trigger Button -->
+    <div class="bottom-settings-wrap">
+      <button type="button" class="settings-trigger-btn" id="open-settings-btn" aria-label="Settings">
+        <i class="fa-solid fa-gear"></i>
+        <span data-i18n="settingsBtn">Settings</span>
+      </button>
+    </div>
+
+    <!-- ======================================================================
+         FOOTER WITH HONEST LOCAL STATS
+         ====================================================================== -->
+    <footer class="app-footer">
+      <div class="local-stats-badge">
+        <i class="fa-solid fa-mobile-screen-button" style="color: var(--accent-primary);"></i>
+        <span id="local-visit-counter">Visits on this device: 1</span>
+      </div>
+      <p data-i18n="footerText">✨ Crafted with Magic for Happy New Year 2027 ✨</p>
+    </footer>
+
+  </div>
+
+  <!-- ========================================================================
+       1-MINUTE PERSISTENT INSTAGRAM POP MESSAGE (NO BACK / NO DISMISS)
+       ======================================================================== -->
+  <div id="persistent-insta-popup" class="persistent-insta-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="insta-pop-title">
+    <div class="persistent-insta-card">
+      <div class="insta-pop-icon-ring">
+        <i class="fa-brands fa-instagram"></i>
+      </div>
+      <h3 class="insta-pop-title" id="insta-pop-title" data-i18n="instaPopTitle">Connect on Instagram</h3>
+      <p class="insta-pop-desc" data-i18n="instaPopDesc">
+        You have been celebrating for over 1 minute! Tap the Instagram button below to open Instagram.
+      </p>
+      <button type="button" class="insta-pop-btn" id="popup-instagram-btn" aria-label="Instagram">
+        <i class="fa-brands fa-instagram"></i>
+        <span>Instagram</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       PIN-PROTECTED SETTINGS MODAL (PIN: 1428)
+       ======================================================================== -->
+  <div id="settings-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title" id="settings-modal-title">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span data-i18n="settingsModalTitle">Settings</span>
+        </h3>
+        <button type="button" class="icon-chip" id="close-settings-btn" aria-label="Close settings">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Step 1: PIN Verification Screen -->
+      <div id="settings-pin-step">
+        <div class="form-group">
+          <label class="form-label" for="settings-pin-input">
+            <span data-i18n="enterPinLabel">Enter 4-Digit PIN to Unlock</span>
+          </label>
+          <input
+            type="password"
+            id="settings-pin-input"
+            class="input-field pin-input"
+            inputmode="numeric"
+            maxlength="4"
+            placeholder="••••"
+            autocomplete="off"
+          />
+          <div class="error-text hidden" id="pin-error-msg">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            <span data-i18n="pinErrorText">Incorrect PIN. Please enter the correct PIN.</span>
+          </div>
+        </div>
+        <button type="button" class="btn-primary" id="verify-pin-btn">
+          <i class="fa-solid fa-lock-open"></i>
+          <span data-i18n="unlockBtn">Unlock Settings</span>
+        </button>
+      </div>
+
+      <!-- Step 2: Social Links Form (Shown only after entering PIN 1428) -->
+      <div id="settings-links-step" class="hidden">
+        <div class="form-group">
+          <label class="form-label" for="setting-instagram-input">
+            <span><i class="fa-brands fa-instagram" style="color: #ff4da6;"></i> <span data-i18n="instaLinkLabel">Instagram Link</span></span>
+          </label>
+          <input
+            type="url"
+            id="setting-instagram-input"
+            class="input-field"
+            placeholder="https://instagram.com/yourusername"
+          />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="setting-youtube-input">
+            <span><i class="fa-brands fa-youtube" style="color: #ff4d4d;"></i> <span data-i18n="ytLinkLabel">YouTube Link</span></span>
+          </label>
+          <input
+            type="url"
+            id="setting-youtube-input"
+            class="input-field"
+            placeholder="https://youtube.com/@yourchannel"
+          />
+        </div>
+
+        <button type="button" class="btn-primary" id="save-social-links-btn">
+          <i class="fa-solid fa-floppy-disk"></i>
+          <span data-i18n="saveLinksBtn">Save Links</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- AD SLOT 5: Script Ad -->
+  <script data-cfasync="false" src="https://afders.org/1/b86d6ab004e2ad39035bf39d8882cba1"></script>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" aria-live="polite"></div>
+
+  <!-- ========================================================================
+       JAVASCRIPT APPLICATION ENGINE (MODULAR, SAFE, SELF-CONTAINED)
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ======================================================================
+         1. CONFIGURATION & CONSTANTS
+         ====================================================================== */
+      const CONFIG = {
+        MAX_NAME_LENGTH: 32,
+        MAX_MSG_LENGTH: 220,
+        MAX_HISTORY_ITEMS: 6,
+        SETTINGS_PIN: '1428',
+        POPUP_DELAY_MS: 60000, // 1 minute
+        SUPPORTED_THEMES: ['gold', 'galaxy', 'pink', 'royal', 'neon'],
+        SUPPORTED_FIREWORKS: ['classic', 'fountain', 'colorful', 'starburst', 'glitter'],
+        STORAGE_KEYS: {
+          VISITS: 'ny2027_local_visits_v1',
+          HISTORY: 'ny2027_recent_wishes_v1',
+          LANG: 'ny2027_lang_v1',
+          INSTAGRAM_URL: 'ny2027_instagram_url_v1',
+          YOUTUBE_URL: 'ny2027_youtube_url_v1'
+        },
+        EXTERNAL_AUDIO_URL: ''
+      };
+
+      const I18N = {
+        en: {
+          loadingText: 'Preparing Magical Celebration...',
+          exitFullscreen: 'Exit Full Screen',
+          musicOff: 'Music',
+          musicOn: 'Playing',
+          audioReady: 'Tap Play for Festive Chimes',
+          audioPlaying: 'Festive Celebration Melody Playing',
+          audioMuted: 'Celebration Audio Muted',
+          playBtn: 'Play',
+          pauseBtn: 'Pause',
+          heroBadge: 'Magical 3D Greeting Creator',
+          heroTitle: 'Happy New Year 2027',
+          heroSubtitle: 'Craft a dazzling 3D animated New Year greeting with your name, glowing fireworks, and heartfelt wishes to share with loved ones.',
+          countdownTitle: 'Countdown to Jan 1, 2027 (Local Time)',
+          countdownArrived: '🎉 Happy New Year 2027 Is Here! 🎉',
+          days: 'Days',
+          hours: 'Hours',
+          minutes: 'Minutes',
+          seconds: 'Seconds',
+          livePreviewBadge: '✨ Live Magical Preview ✨',
+          sharedGreetingBadge: '🎉 Special New Year 2027 Greeting For You 🎉',
+          wishesYouBanner: 'Wishes You a Happy New Year 2027!',
+          defaultStageName: 'Your Name',
+          sentWithWishes: '— Sent with warm wishes for 2027',
+          replayBtn: 'Replay Animation',
+          fullscreenBtn: 'Full Screen',
+          createOwnBtn: 'Create Your Own Wish',
+          editorTitle: 'Personalize Your 2027 Wish',
+          nameLabel: 'Your Name (Supports English & हिन्दी)',
+          templateLabel: 'Choose Celebration Theme',
+          tplGold: 'Magical Gold',
+          tplGoldDesc: 'Warm royal sparkle',
+          tplGalaxy: 'Purple Galaxy',
+          tplGalaxyDesc: 'Cosmic nebula glow',
+          tplPink: 'Pink Celebration',
+          tplPinkDesc: 'Joyful festive rose',
+          tplRoyal: 'Royal Fireworks',
+          tplRoyalDesc: 'Midnight sapphire',
+          tplNeon: 'Neon Dreams',
+          tplNeonDesc: 'Electric cyber party',
+          fireworkStyleLabel: 'Fireworks Explosion Style',
+          fwClassic: 'Classic Burst',
+          fwFountain: 'Golden Fountain',
+          fwColorful: 'Colorful Explosion',
+          fwStarburst: 'Starburst',
+          fwGlitter: 'Magical Glitter',
+          messageLabel: 'New Year Greeting Message',
+          presetClassic: 'Heartfelt Classic',
+          presetFamily: 'Family & Love',
+          presetSuccess: 'Success & Dreams',
+          presetHindi: 'हिन्दी शुभकामना',
+          createWishBtn: 'Create My Wish & Share Link',
+          tapHereBadge: '✨ Tap Here',
+          shareTitle: 'Share Your Magical Link',
+          copyBtn: 'Copy',
+          moreShareBtn: 'More Sharing Options',
+          fileProtocolNote: 'You are viewing this file locally (file://). Upload index.html to static hosting (InfinityFree, GitHub Pages, Netlify) so friends can open your link online.',
+          privacyNote: 'Privacy Note: Your name, theme, and message are encoded directly inside the share link URL so no server is needed. Avoid entering sensitive private details.',
+          recentTitle: 'Recent Wishes (This Device)',
+          clearBtn: 'Clear',
+          noHistory: 'No wishes saved on this device yet. Create one above!',
+          footerText: '✨ Crafted with Magic for Happy New Year 2027 ✨',
+          errEmptyName: 'Please enter your name before creating a wish.',
+          errEmptyMsg: 'Please enter a greeting message.',
+          toastCopied: 'Greeting link copied to clipboard!',
+          toastCopyFail: 'Could not auto-copy. Please copy the link manually.',
+          toastCreated: 'Your 2027 Magical Wish link is ready to share!',
+          toastReplayed: 'Animation replayed!',
+          toastCleared: 'Local wish history cleared.',
+          visitsLabel: 'Visits on this device:',
+          settingsBtn: 'Settings',
+          settingsModalTitle: 'Settings',
+          enterPinLabel: 'Enter 4-Digit PIN to Unlock',
+          pinErrorText: 'Incorrect PIN. Please enter the correct PIN.',
+          unlockBtn: 'Unlock Settings',
+          instaLinkLabel: 'Instagram Link',
+          ytLinkLabel: 'YouTube Link',
+          saveLinksBtn: 'Save Links',
+          toastLinksSaved: 'Links saved successfully!',
+          toastNoInstaLink: 'No Instagram link added yet. Open Settings below to add it.',
+          instaPopTitle: 'Open Instagram',
+          instaPopDesc: 'You have kept this page open for over 1 minute. Tap Instagram below to open.'
+        },
+        hi: {
+          loadingText: 'जादुई जश्न तैयार हो रहा है...',
+          exitFullscreen: 'फुल स्क्रीन बंद करें',
+          musicOff: 'संगीत',
+          musicOn: 'चालू है',
+          audioReady: 'उत्सव संगीत के लिए Play दबाएं',
+          audioPlaying: 'नव वर्ष उत्सव धुन बज रही है',
+          audioMuted: 'संगीत म्यूट है',
+          playBtn: 'चलाएं',
+          pauseBtn: 'रोकें',
+          heroBadge: 'जादुई 3D शुभकामना निर्माता',
+          heroTitle: 'नव वर्ष 2027 की हार्दिक शुभकामनाएं',
+          heroSubtitle: 'अपने नाम, रंगीन आतिशबाजी और दिल छू लेने वाले संदेश के साथ एक शानदार 3D ग्रीटिंग बनाएं और अपनों के साथ साझा करें।',
+          countdownTitle: '1 जनवरी 2027 की उलटी गिनती (स्थानीय समय)',
+          countdownArrived: '🎉 नव वर्ष 2027 का स्वागत है! 🎉',
+          days: 'दिन',
+          hours: 'घंटे',
+          minutes: 'मिनट',
+          seconds: 'सेकंड',
+          livePreviewBadge: '✨ लाइव जादुई झलक ✨',
+          sharedGreetingBadge: '🎉 आपके लिए नव वर्ष 2027 की विशेष शुभकामना 🎉',
+          wishesYouBanner: 'की ओर से नव वर्ष 2027 की मंगलकामनाएं!',
+          defaultStageName: 'आपका नाम',
+          sentWithWishes: '— 2027 की ढेरों शुभकामनाओं सहित',
+          replayBtn: 'एनीमेशन फिर से देखें',
+          fullscreenBtn: 'फुल स्क्रीन',
+          createOwnBtn: 'अपनी खुद की शुभकामना बनाएं',
+          editorTitle: 'अपना 2027 संदेश तैयार करें',
+          nameLabel: 'आपका नाम (हिन्दी या English में)',
+          templateLabel: 'थीम चुनें',
+          tplGold: 'सुनहरा जादू',
+          tplGoldDesc: 'शाही सुनहरी चमक',
+          tplGalaxy: 'बैंगनी आकाशगंगा',
+          tplGalaxyDesc: 'ब्रह्मांडीय आभा',
+          tplPink: 'गुलाबी उत्सव',
+          tplPinkDesc: 'खुशियों भरा गुलाबी रंग',
+          tplRoyal: 'शाही आतिशबाजी',
+          tplRoyalDesc: 'गहरा नीला आसमान',
+          tplNeon: 'नियॉन सपने',
+          tplNeonDesc: 'चमकदार पार्टी थीम',
+          fireworkStyleLabel: 'आतिशबाजी का प्रकार चुनें',
+          fwClassic: 'क्लासिक धमाका',
+          fwFountain: 'सुनहरा फव्वारा',
+          fwColorful: 'रंगीन आतिशबाजी',
+          fwStarburst: 'स्टारबर्स्ट',
+          fwGlitter: 'जादुई चमक',
+          messageLabel: 'नव वर्ष शुभकामना संदेश',
+          presetClassic: 'दिल से शुभकामना',
+          presetFamily: 'परिवार और प्यार',
+          presetSuccess: 'सफलता और सपने',
+          presetHindi: 'हिन्दी शुभकामना',
+          createWishBtn: 'मेरा संदेश बनाएं और शेयर करें',
+          tapHereBadge: '✨ यहाँ दबाएं',
+          shareTitle: 'अपना जादुई लिंक साझा करें',
+          copyBtn: 'कॉपी करें',
+          moreShareBtn: 'अन्य शेयर विकल्प',
+          fileProtocolNote: 'आप यह फ़ाइल लोकल (file://) खोल रहे हैं। दोस्तों के साथ शेयर करने के लिए इसे InfinityFree या किसी वेब होस्टिंग पर अपलोड करें।',
+          privacyNote: 'गोपनीयता सूचना: आपका नाम और संदेश सीधे शेयर लिंक में सुरक्षित होते हैं। कृपया निजी जानकारी न लिखें।',
+          recentTitle: 'हाल की शुभकामनाएं (इस डिवाइस पर)',
+          clearBtn: 'साफ़ करें',
+          noHistory: 'इस डिवाइस पर अभी कोई शुभकामना सहेजी नहीं गई है।',
+          footerText: '✨ नव वर्ष 2027 के लिए विशेष रूप से निर्मित ✨',
+          errEmptyName: 'कृपया शुभकामना बनाने के लिए अपना नाम लिखें।',
+          errEmptyMsg: 'कृपया एक शुभकामना संदेश लिखें।',
+          toastCopied: 'शुभकामना लिंक कॉपी हो गया!',
+          toastCopyFail: 'ऑटो-कॉपी नहीं हो सका। कृपया लिंक स्वयं कॉपी करें।',
+          toastCreated: 'आपका 2027 जादुई शुभकामना लिंक तैयार है!',
+          toastReplayed: 'एनीमेशन पुनः शुरू हो गया!',
+          toastCleared: 'लोकल इतिहास साफ़ कर दिया गया।',
+          visitsLabel: 'इस डिवाइस पर विज़िट:',
+          settingsBtn: 'सेटिंग्स',
+          settingsModalTitle: 'सेटिंग्स',
+          enterPinLabel: 'अनलॉक करने के लिए 4-अंकों का पिन डालें',
+          pinErrorText: 'गलत पिन! कृपया सही पिन डालें।',
+          unlockBtn: 'सेटिंग्स खोलें',
+          instaLinkLabel: 'Instagram लिंक',
+          ytLinkLabel: 'YouTube लिंक',
+          saveLinksBtn: 'लिंक सेव करें',
+          toastLinksSaved: 'लिंक सफलतापूर्वक सेव हो गए!',
+          toastNoInstaLink: 'अभी कोई Instagram लिंक नहीं डाला गया है। नीचे Settings में जाकर लिंक डालें।',
+          instaPopTitle: 'Instagram खोलें',
+          instaPopDesc: 'आपने वेबसाइट को 1 मिनट से ज़्यादा समय से खुला रखा है। Instagram खोलने के लिए नीचे दिए गए बटन पर क्लिक करें।'
+        }
+      };
+
+      const MESSAGE_PRESETS = {
+        classic: 'May this New Year bring happiness, success, love, peace, and countless beautiful moments into your life.',
+        family: 'Wishing you and your family a joyful, healthy, and blessed New Year 2027 filled with laughter and warmth!',
+        success: 'May 2027 unlock new adventures, bold achievements, and every dream your heart wishes for. Shine bright!',
+        hindi: 'नया साल 2027 आपके जीवन में सुख, शांति, समृद्धि और अनगिनत खुशियां लेकर आए। नव वर्ष की हार्दिक शुभकामनाएं!'
+      };
+
+      /* ======================================================================
+         2. APPLICATION STATE
+         ====================================================================== */
+      const state = {
+        lang: 'en',
+        name: '',
+        theme: 'gold',
+        fwStyle: 'classic',
+        message: MESSAGE_PRESETS.classic,
+        isRecipientMode: false,
+        generatedUrl: ''
+      };
+
+      /* ======================================================================
+         3. DOM ELEMENT REFERENCES
+         ====================================================================== */
+      const dom = {
+        loadingScreen: document.getElementById('loading-screen'),
+        loaderFill: document.getElementById('loader-bar-fill'),
+        ambientStars: document.getElementById('ambient-stars'),
+        canvas: document.getElementById('fireworks-canvas'),
+        langToggleBtn: document.getElementById('lang-toggle-btn'),
+        langLabel: document.getElementById('lang-label'),
+        // Audio
+        topMusicBtn: document.getElementById('top-music-btn'),
+        topMusicLabel: document.getElementById('top-music-label'),
+        audioStatusIcon: document.getElementById('audio-status-icon'),
+        audioStatusText: document.getElementById('audio-status-text'),
+        audioPlayBtn: document.getElementById('audio-play-btn'),
+        audioPlayIcon: document.getElementById('audio-play-icon'),
+        audioPlayText: document.getElementById('audio-play-text'),
+        audioMuteBtn: document.getElementById('audio-mute-btn'),
+        audioMuteIcon: document.getElementById('audio-mute-icon'),
+        audioVolume: document.getElementById('audio-volume'),
+        // Countdown
+        countdownHeading: document.getElementById('countdown-heading'),
+        cdDays: document.getElementById('cd-days'),
+        cdHours: document.getElementById('cd-hours'),
+        cdMinutes: document.getElementById('cd-minutes'),
+        cdSeconds: document.getElementById('cd-seconds'),
+        // Greeting Stage
+        greetingStage: document.getElementById('greeting-stage'),
+        stageEyebrow: document.getElementById('stage-eyebrow'),
+        stageName3d: document.getElementById('stage-name-3d'),
+        stageMessage: document.getElementById('stage-message'),
+        replayAnimBtn: document.getElementById('replay-anim-btn'),
+        fullscreenBtn: document.getElementById('fullscreen-btn'),
+        exitFullscreenBtn: document.getElementById('exit-fullscreen-btn'),
+        createOwnWishBtn: document.getElementById('create-own-wish-btn'),
+        publicInstagramBtn: document.getElementById('public-instagram-btn'),
+        // Persistent 1-Min Instagram Popup
+        persistentInstaPopup: document.getElementById('persistent-insta-popup'),
+        popupInstagramBtn: document.getElementById('popup-instagram-btn'),
+        // Editor
+        editorCard: document.getElementById('editor-card'),
+        nameInput: document.getElementById('sender-name-input'),
+        nameCharCount: document.getElementById('name-char-count'),
+        nameErrorMsg: document.getElementById('name-error-msg'),
+        nameErrorText: document.getElementById('name-error-text'),
+        templateGrid: document.getElementById('template-grid'),
+        fwStyleGroup: document.getElementById('firework-style-group'),
+        presetChips: document.getElementById('preset-chips'),
+        msgInput: document.getElementById('custom-message-input'),
+        msgCharCount: document.getElementById('msg-char-count'),
+        msgErrorMsg: document.getElementById('msg-error-msg'),
+        msgErrorText: document.getElementById('msg-error-text'),
+        generateWishBtn: document.getElementById('generate-wish-btn'),
+        // Share
+        shareCard: document.getElementById('share-card'),
+        generatedUrlInput: document.getElementById('generated-url-input'),
+        copyLinkBtn: document.getElementById('copy-link-btn'),
+        shareWhatsappBtn: document.getElementById('share-whatsapp-btn'),
+        shareFacebookBtn: document.getElementById('share-facebook-btn'),
+        shareTelegramBtn: document.getElementById('share-telegram-btn'),
+        shareXBtn: document.getElementById('share-x-btn'),
+        nativeShareBtn: document.getElementById('native-share-btn'),
+        fileProtocolWarning: document.getElementById('file-protocol-warning'),
+        // History & Footer
+        historyList: document.getElementById('history-list'),
+        clearHistoryBtn: document.getElementById('clear-history-btn'),
+        localVisitCounter: document.getElementById('local-visit-counter'),
+        toastContainer: document.getElementById('toast-container'),
+        // Settings & PIN Modal
+        openSettingsBtn: document.getElementById('open-settings-btn'),
+        settingsModal: document.getElementById('settings-modal'),
+        closeSettingsBtn: document.getElementById('close-settings-btn'),
+        settingsPinStep: document.getElementById('settings-pin-step'),
+        settingsPinInput: document.getElementById('settings-pin-input'),
+        pinErrorMsg: document.getElementById('pin-error-msg'),
+        verifyPinBtn: document.getElementById('verify-pin-btn'),
+        settingsLinksStep: document.getElementById('settings-links-step'),
+        settingInstagramInput: document.getElementById('setting-instagram-input'),
+        settingYoutubeInput: document.getElementById('setting-youtube-input'),
+        saveSocialLinksBtn: document.getElementById('save-social-links-btn')
+      };
+
+      /* ======================================================================
+         4. UTILITY HELPERS (SAFE STORAGE, SANITIZATION, TOASTS)
+         ====================================================================== */
+      function safeStorageGet(key, fallback = null) {
+        try {
+          const val = window.localStorage.getItem(key);
+          return val !== null ? val : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function safeStorageSet(key, value) {
+        try {
+          window.localStorage.setItem(key, value);
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function sanitizeText(str, maxLen) {
+        if (typeof str !== 'string') return '';
+        return str
+          .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '')
+          .trim()
+          .slice(0, maxLen);
+      }
+
+      function normalizeExternalUrl(rawUrl) {
+        const cleaned = sanitizeText(rawUrl, 300);
+        if (!cleaned) return '';
+        if (/^https?:\/\//i.test(cleaned)) {
+          return cleaned;
+        }
+        return 'https://' + cleaned;
+      }
+
+      function showToast(message, iconClass = 'fa-circle-check') {
+        const toast = document.createElement('div');
+        toast.className = 'toast';
+
+        const icon = document.createElement('i');
+        icon.className = `fa-solid ${iconClass}`;
+        icon.style.color = 'var(--accent-primary)';
+
+        const span = document.createElement('span');
+        span.textContent = message;
+
+        toast.appendChild(icon);
+        toast.appendChild(span);
+        dom.toastContainer.appendChild(toast);
+
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transform = 'translateY(10px)';
+          toast.style.transition = 'opacity 0.25s ease, transform 0.25s ease';
+          setTimeout(() => toast.remove(), 260);
+        }, 3200);
+      }
+
+      function t(key) {
+        return (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key;
+      }
+
+      /* ======================================================================
+         5. AMBIENT FLOATING STARS GENERATOR
+         ====================================================================== */
+      function initAmbientStars() {
+        const count = window.innerWidth < 600 ? 22 : 38;
+        const fragment = document.createDocumentFragment();
+        for (let i = 0; i < count; i++) {
+          const star = document.createElement('div');
+          star.className = 'ambient-star';
+          const size = (Math.random() * 2.6 + 1.2).toFixed(1);
+          star.style.width = `${size}px`;
+          star.style.height = `${size}px`;
+          star.style.left = `${(Math.random() * 100).toFixed(2)}%`;
+          star.style.top = `${(Math.random() * 100).toFixed(2)}%`;
+          star.style.setProperty('--dur', `${(Math.random() * 3.5 + 2.5).toFixed(1)}s`);
+          star.style.animationDelay = `${(Math.random() * 3).toFixed(1)}s`;
+          fragment.appendChild(star);
+        }
+        dom.ambientStars.appendChild(fragment);
+      }
+
+      /* ======================================================================
+         6. HTML5 CANVAS FIREWORKS ENGINE (5 STYLES, DPR AWARE, MOBILE SAFE)
+         ====================================================================== */
+      const FireworksEngine = (function () {
+        const ctx = dom.canvas.getContext('2d');
+        let width = 0;
+        let height = 0;
+        let dpr = 1;
+        let rockets = [];
+        let particles = [];
+        let animId = null;
+        let lastLaunch = 0;
+        let isPaused = false;
+
+        const THEME_PALETTES = {
+          gold: ['#ffd700', '#ffb703', '#fb8500', '#fff3b0', '#ff4da6'],
+          galaxy: ['#c77dff', '#9d4edd', '#4cc9f0', '#f72585', '#e0aaff'],
+          pink: ['#ff477e', '#ff85a1', '#ffd166', '#ff0a54', '#ffffff'],
+          royal: ['#48bfe3', '#ffd700', '#5e60ce', '#80ffdb', '#ffffff'],
+          neon: ['#00f5d4', '#ff007f', '#fee440', '#00bbf9', '#9b5de5']
+        };
+
+        function resize() {
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          width = window.innerWidth;
+          height = window.innerHeight;
+          dom.canvas.width = Math.floor(width * dpr);
+          dom.canvas.height = Math.floor(height * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function pickColor() {
+          const palette = THEME_PALETTES[state.theme] || THEME_PALETTES.gold;
+          return palette[Math.floor(Math.random() * palette.length)];
+        }
+
+        function launchRocket(customX) {
+          const isMobile = width < 600;
+          const maxParticles = isMobile ? 42 : 68;
+          if (particles.length > maxParticles * 5) return;
+
+          const startX = typeof customX === 'number' ? customX : width * (0.15 + Math.random() * 0.7);
+          const targetY = height * (0.14 + Math.random() * 0.34);
+
+          rockets.push({
+            x: startX,
+            y: height + 10,
+            vx: (Math.random() - 0.5) * 2.2,
+            vy: -(Math.sqrt(2 * 0.14 * (height - targetY)) + Math.random() * 1.5),
+            targetY,
+            color: pickColor(),
+            trail: []
+          });
+        }
+
+        function createExplosion(x, y, baseColor) {
+          const style = state.fwStyle;
+          const isMobile = width < 600;
+          const count = isMobile ? 36 : 58;
+
+          for (let i = 0; i < count; i++) {
+            let angle = (Math.PI * 2 * i) / count;
+            let speed = Math.random() * 3.8 + 1.4;
+            let color = style === 'colorful' ? pickColor() : (Math.random() > 0.3 ? baseColor : pickColor());
+            let decay = 0.015 + Math.random() * 0.012;
+            let gravity = 0.065;
+            let sparkle = false;
+
+            if (style === 'fountain') {
+              angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.1;
+              speed = Math.random() * 5.2 + 2.2;
+              color = Math.random() > 0.25 ? '#ffd700' : '#ff9e00';
+              gravity = 0.11;
+            } else if (style === 'starburst') {
+              const arm = i % 5;
+              angle = (arm * Math.PI * 2) / 5 + (Math.random() - 0.5) * 0.18;
+              speed = 2.0 + (i % 6) * 0.75;
+            } else if (style === 'glitter') {
+              sparkle = true;
+              decay = 0.011 + Math.random() * 0.008;
+              speed = Math.random() * 4.2 + 1.0;
+            }
+
+            particles.push({
+              x,
+              y,
+              vx: Math.cos(angle) * speed,
+              vy: Math.sin(angle) * speed,
+              alpha: 1,
+              decay,
+              gravity,
+              color,
+              size: sparkle ? 2.4 : 2.1,
+              sparkle
+            });
+          }
+        }
+
+        function burstCelebration() {
+          for (let i = 0; i < 4; i++) {
+            setTimeout(() => {
+              launchRocket(width * (0.2 + i * 0.2));
+            }, i * 180);
+          }
+        }
+
+        function loop(timestamp) {
+          if (isPaused) return;
+          animId = requestAnimationFrame(loop);
+
+          ctx.globalCompositeOperation = 'destination-out';
+          ctx.fillStyle = 'rgba(0, 0, 0, 0.22)';
+          ctx.fillRect(0, 0, width, height);
+          ctx.globalCompositeOperation = 'lighter';
+
+          const interval = width < 600 ? 1150 : 850;
+          if (timestamp - lastLaunch > interval) {
+            launchRocket();
+            lastLaunch = timestamp;
+          }
+
+          for (let i = rockets.length - 1; i >= 0; i--) {
+            const r = rockets[i];
+            r.x += r.vx;
+            r.y += r.vy;
+            r.vy += 0.14;
+
+            ctx.beginPath();
+            ctx.arc(r.x, r.y, 2.4, 0, Math.PI * 2);
+            ctx.fillStyle = r.color;
+            ctx.fill();
+
+            if (r.vy >= 0 || r.y <= r.targetY) {
+              createExplosion(r.x, r.y, r.color);
+              rockets.splice(i, 1);
+            }
+          }
+
+          for (let i = particles.length - 1; i >= 0; i--) {
+            const p = particles[i];
+            p.vx *= 0.985;
+            p.vy *= 0.985;
+            p.vy += p.gravity;
+            p.x += p.vx;
+            p.y += p.vy;
+            p.alpha -= p.decay;
+
+            if (p.alpha <= 0) {
+              particles.splice(i, 1);
+              continue;
+            }
+
+            ctx.save();
+            ctx.globalAlpha = p.sparkle ? p.alpha * (0.4 + Math.random() * 0.6) : p.alpha;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            ctx.fillStyle = p.color;
+            ctx.fill();
+            ctx.restore();
+          }
+        }
+
+        function start() {
+          if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          isPaused = false;
+          if (!animId) {
+            animId = requestAnimationFrame(loop);
+          }
+        }
+
+        function pause() {
+          isPaused = true;
+          if (animId) {
+            cancelAnimationFrame(animId);
+            animId = null;
+          }
+        }
+
+        window.addEventListener('resize', resize, { passive: true });
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden) {
+            pause();
+          } else {
+            start();
+          }
+        });
+
+        resize();
+        return { start, pause, burstCelebration };
+      })();
+
+      /* ======================================================================
+         7. CELEBRATION AUDIO ENGINE (WEB AUDIO SYNTH + OPTIONAL EXTERNAL URL)
+         ====================================================================== */
+      const MusicPlayer = (function () {
+        let isPlaying = false;
+        let isMuted = false;
+        let volume = 0.65;
+        let audioCtx = null;
+        let melodyTimer = null;
+        let externalAudio = null;
+        let noteIndex = 0;
+
+        const MELODY_NOTES = [
+          261.63, 349.23, 349.23, 349.23, 440.00, 392.00, 349.23, 392.00,
+          440.00, 349.23, 349.23, 440.00, 523.25, 587.33, 587.33, 523.25,
+          440.00, 440.00, 349.23, 392.00, 349.23, 392.00, 440.00, 349.23,
+          293.66, 293.66, 261.63, 349.23
+        ];
+
+        function playBellNote(freq) {
+          if (!isPlaying || isMuted || !audioCtx) return;
+          try {
+            if (audioCtx.state === 'suspended') {
+              audioCtx.resume();
+            }
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now);
+
+            const effectiveVol = volume * 0.22;
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.exponentialRampToValueAtTime(Math.max(0.002, effectiveVol), now + 0.04);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.65);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start(now);
+            osc.stop(now + 0.68);
+          } catch (e) {
+            // Ignore audio context restriction errors gracefully
+          }
+        }
+
+        function startSynthLoop() {
+          if (!audioCtx) {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            if (AudioContextClass) {
+              audioCtx = new AudioContextClass();
+            }
+          }
+          if (!audioCtx) return false;
+
+          stopSynthLoop();
+          playBellNote(MELODY_NOTES[noteIndex % MELODY_NOTES.length]);
+          noteIndex++;
+          melodyTimer = setInterval(() => {
+            playBellNote(MELODY_NOTES[noteIndex % MELODY_NOTES.length]);
+            noteIndex++;
+          }, 520);
+          return true;
+        }
+
+        function stopSynthLoop() {
+          if (melodyTimer) {
+            clearInterval(melodyTimer);
+            melodyTimer = null;
+          }
+        }
+
+        function updateUI() {
+          dom.audioPlayIcon.className = isPlaying ? 'fa-solid fa-pause' : 'fa-solid fa-play';
+          dom.audioPlayText.textContent = isPlaying ? t('pauseBtn') : t('playBtn');
+          dom.topMusicBtn.classList.toggle('active', isPlaying && !isMuted);
+          dom.topMusicLabel.textContent = isPlaying ? t('musicOn') : t('musicOff');
+          dom.audioMuteIcon.className = isMuted ? 'fa-solid fa-volume-xmark' : 'fa-solid fa-volume-high';
+
+          if (!isPlaying) {
+            dom.audioStatusText.textContent = t('audioReady');
+          } else if (isMuted) {
+            dom.audioStatusText.textContent = t('audioMuted');
+          } else {
+            dom.audioStatusText.textContent = t('audioPlaying');
+          }
+        }
+
+        function togglePlay() {
+          if (isPlaying) {
+            isPlaying = false;
+            stopSynthLoop();
+            if (externalAudio) externalAudio.pause();
+            updateUI();
+            return;
+          }
+
+          isPlaying = true;
+          if (CONFIG.EXTERNAL_AUDIO_URL) {
+            if (!externalAudio) {
+              externalAudio = new Audio(CONFIG.EXTERNAL_AUDIO_URL);
+              externalAudio.loop = true;
+              externalAudio.volume = isMuted ? 0 : volume;
+              externalAudio.onerror = () => {
+                externalAudio = null;
+                startSynthLoop();
+              };
+            }
+            externalAudio.play().catch(() => {
+              startSynthLoop();
+            });
+          } else {
+            startSynthLoop();
+          }
+          updateUI();
+        }
+
+        function toggleMute() {
+          isMuted = !isMuted;
+          if (externalAudio) {
+            externalAudio.volume = isMuted ? 0 : volume;
+          }
+          updateUI();
+        }
+
+        function setVolume(val) {
+          volume = Math.max(0, Math.min(1, parseFloat(val) || 0));
+          if (volume > 0 && isMuted) {
+            isMuted = false;
+          }
+          if (externalAudio) {
+            externalAudio.volume = isMuted ? 0 : volume;
+          }
+          updateUI();
+        }
+
+        return { togglePlay, toggleMute, setVolume, updateUI };
+      })();
+
+      /* ======================================================================
+         8. 3D NAME & GREETING STAGE RENDERER
+         ====================================================================== */
+      function render3DName(rawName, animate = true) {
+        const displayName = sanitizeText(rawName, CONFIG.MAX_NAME_LENGTH) || t('defaultStageName');
+        const container = dom.stageName3d;
+
+        while (container.firstChild) {
+          container.removeChild(container.firstChild);
+        }
+
+        container.classList.toggle('is-long', displayName.length > 15);
+
+        let graphemes = [];
+        if (typeof Intl !== 'undefined' && Intl.Segmenter) {
+          const segmenter = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
+          graphemes = Array.from(segmenter.segment(displayName), (s) => s.segment);
+        } else {
+          graphemes = Array.from(displayName);
+        }
+
+        graphemes.forEach((char, idx) => {
+          const span = document.createElement('span');
+          span.textContent = char === ' ' ? '\u00A0' : char;
+          if (animate) {
+            span.className = 'char-reveal';
+            span.style.animationDelay = `${Math.min(idx * 0.045, 1.1)}s`;
+          }
+          container.appendChild(span);
+        });
+      }
+
+      function updateStagePreview(animate = false) {
+        document.body.setAttribute('data-theme', state.theme);
+        render3DName(state.name, animate);
+
+        const cleanMsg = sanitizeText(state.message, CONFIG.MAX_MSG_LENGTH) || MESSAGE_PRESETS.classic;
+        dom.stageMessage.textContent = cleanMsg;
+
+        if (animate) {
+          dom.stageMessage.style.animation = 'none';
+          void dom.stageMessage.offsetWidth;
+          dom.stageMessage.style.animation = '';
+        }
+      }
+
+      /* ======================================================================
+         9. COUNTDOWN TIMER TO JANUARY 1, 2027 (LOCAL TIMEZONE)
+         ====================================================================== */
+      function initCountdown() {
+        const targetDate = new Date(2027, 0, 1, 0, 0, 0, 0).getTime();
+
+        function tick() {
+          const now = Date.now();
+          const diff = targetDate - now;
+
+          if (diff <= 0) {
+            dom.cdDays.textContent = '00';
+            dom.cdHours.textContent = '00';
+            dom.cdMinutes.textContent = '00';
+            dom.cdSeconds.textContent = '00';
+            dom.countdownHeading.textContent = t('countdownArrived');
+            return;
+          }
+
+          const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+          const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+          const minutes = Math.floor((diff / (1000 * 60)) % 60);
+          const seconds = Math.floor((diff / 1000) % 60);
+
+          dom.cdDays.textContent = String(days).padStart(2, '0');
+          dom.cdHours.textContent = String(hours).padStart(2, '0');
+          dom.cdMinutes.textContent = String(minutes).padStart(2, '0');
+          dom.cdSeconds.textContent = String(seconds).padStart(2, '0');
+        }
+
+        tick();
+        setInterval(tick, 1000);
+      }
+
+      /* ======================================================================
+         10. URL PARAMETER PARSING & SAFE LINK GENERATION
+         ====================================================================== */
+      function buildShareableUrl() {
+        const url = new URL(window.location.href);
+        url.search = '';
+        url.hash = '';
+
+        const cleanName = sanitizeText(state.name, CONFIG.MAX_NAME_LENGTH);
+        const cleanMsg = sanitizeText(state.message, CONFIG.MAX_MSG_LENGTH);
+
+        url.searchParams.set('name', cleanName);
+        url.searchParams.set('theme', state.theme);
+        url.searchParams.set('fw', state.fwStyle);
+        if (cleanMsg && cleanMsg !== MESSAGE_PRESETS.classic) {
+          url.searchParams.set('message', cleanMsg);
+        }
+
+        return url.toString();
+      }
+
+      function parseIncomingUrl() {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const rawName = params.get('name');
+          if (!rawName) return false;
+
+          const cleanName = sanitizeText(rawName, CONFIG.MAX_NAME_LENGTH);
+          if (!cleanName) return false;
+
+          const rawTheme = (params.get('theme') || '').toLowerCase();
+          const validTheme = CONFIG.SUPPORTED_THEMES.includes(rawTheme) ? rawTheme : 'gold';
+
+          const rawFw = (params.get('fw') || '').toLowerCase();
+          const validFw = CONFIG.SUPPORTED_FIREWORKS.includes(rawFw) ? rawFw : 'classic';
+
+          const rawMsg = params.get('message');
+          const cleanMsg = rawMsg ? sanitizeText(rawMsg, CONFIG.MAX_MSG_LENGTH) : MESSAGE_PRESETS.classic;
+
+          state.name = cleanName;
+          state.theme = validTheme;
+          state.fwStyle = validFw;
+          state.message = cleanMsg || MESSAGE_PRESETS.classic;
+          state.isRecipientMode = true;
+          state.generatedUrl = window.location.href;
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function activateRecipientView() {
+        dom.stageEyebrow.textContent = t('sharedGreetingBadge');
+        dom.createOwnWishBtn.classList.remove('hidden');
+        dom.editorCard.classList.add('hidden');
+        dom.shareCard.classList.remove('hidden');
+        dom.generatedUrlInput.value = state.generatedUrl;
+
+        if (window.location.protocol === 'file:') {
+          dom.fileProtocolWarning.classList.remove('hidden');
+        }
+
+        updateStagePreview(true);
+        FireworksEngine.burstCelebration();
+      }
+
+      function switchToEditorMode() {
+        state.isRecipientMode = false;
+        dom.stageEyebrow.textContent = t('livePreviewBadge');
+        dom.createOwnWishBtn.classList.add('hidden');
+        dom.editorCard.classList.remove('hidden');
+
+        state.name = '';
+        dom.nameInput.value = '';
+        dom.nameCharCount.textContent = `0 / ${CONFIG.MAX_NAME_LENGTH}`;
+        syncEditorControlsWithState();
+        updateStagePreview(true);
+        dom.editorCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setTimeout(() => dom.nameInput.focus(), 350);
+      }
+
+      /* ======================================================================
+         11. LOCAL STORAGE: VISITOR COUNTER & RECENT WISHES HISTORY
+         ====================================================================== */
+      function initLocalVisitorCounter() {
+        const prev = parseInt(safeStorageGet(CONFIG.STORAGE_KEYS.VISITS, '0'), 10) || 0;
+        const next = prev + 1;
+        safeStorageSet(CONFIG.STORAGE_KEYS.VISITS, String(next));
+        dom.localVisitCounter.textContent = `${t('visitsLabel')} ${next}`;
+      }
+
+      function saveWishToLocalHistory(entry) {
+        const raw = safeStorageGet(CONFIG.STORAGE_KEYS.HISTORY, '[]');
+        let list = [];
+        try {
+          list = JSON.parse(raw);
+          if (!Array.isArray(list)) list = [];
+        } catch (e) {
+          list = [];
+        }
+
+        list = list.filter((item) => item && item.url !== entry.url);
+        list.unshift(entry);
+        list = list.slice(0, CONFIG.MAX_HISTORY_ITEMS);
+        safeStorageSet(CONFIG.STORAGE_KEYS.HISTORY, JSON.stringify(list));
+        renderLocalHistory();
+      }
+
+      function renderLocalHistory() {
+        const raw = safeStorageGet(CONFIG.STORAGE_KEYS.HISTORY, '[]');
+        let list = [];
+        try {
+          list = JSON.parse(raw);
+          if (!Array.isArray(list)) list = [];
+        } catch (e) {
+          list = [];
+        }
+
+        while (dom.historyList.firstChild) {
+          dom.historyList.removeChild(dom.historyList.firstChild);
+        }
+
+        if (list.length === 0) {
+          const emptyP = document.createElement('p');
+          emptyP.style.fontSize = '0.84rem';
+          emptyP.style.color = 'var(--text-muted)';
+          emptyP.textContent = t('noHistory');
+          dom.historyList.appendChild(emptyP);
+          return;
+        }
+
+        list.forEach((item) => {
+          const row = document.createElement('div');
+          row.className = 'history-item';
+
+          const info = document.createElement('div');
+          info.className = 'history-info';
+
+          const nameEl = document.createElement('div');
+          nameEl.className = 'history-name';
+          nameEl.textContent = item.name;
+
+          const metaEl = document.createElement('div');
+          metaEl.className = 'history-meta';
+          const dateStr = item.createdAt ? new Date(item.createdAt).toLocaleDateString() : '';
+          metaEl.textContent = `${String(item.theme || 'gold').toUpperCase()} • ${dateStr}`;
+
+          info.appendChild(nameEl);
+          info.appendChild(metaEl);
+
+          const openBtn = document.createElement('button');
+          openBtn.type = 'button';
+          openBtn.className = 'icon-chip';
+          openBtn.innerHTML = '<i class="fa-solid fa-eye"></i>';
+          openBtn.setAttribute('aria-label', `Open wish by ${item.name}`);
+          openBtn.addEventListener('click', () => {
+            state.name = sanitizeText(item.name, CONFIG.MAX_NAME_LENGTH);
+            state.theme = CONFIG.SUPPORTED_THEMES.includes(item.theme) ? item.theme : 'gold';
+            state.fwStyle = CONFIG.SUPPORTED_FIREWORKS.includes(item.fwStyle) ? item.fwStyle : 'classic';
+            state.message = sanitizeText(item.message, CONFIG.MAX_MSG_LENGTH) || MESSAGE_PRESETS.classic;
+            state.generatedUrl = item.url || buildShareableUrl();
+
+            syncEditorControlsWithState();
+            updateStagePreview(true);
+            dom.shareCard.classList.remove('hidden');
+            dom.generatedUrlInput.value = state.generatedUrl;
+            dom.greetingStage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            FireworksEngine.burstCelebration();
+          });
+
+          row.appendChild(info);
+          row.appendChild(openBtn);
+          dom.historyList.appendChild(row);
+        });
+      }
+
+      /* ======================================================================
+         12. SOCIAL SHARING & CLIPBOARD HANDLERS
+         ====================================================================== */
+      function getShareText() {
+        const sender = sanitizeText(state.name, CONFIG.MAX_NAME_LENGTH) || 'A friend';
+        if (state.lang === 'hi') {
+          return `✨ ${sender} ने आपके लिए नव वर्ष 2027 की एक जादुई 3D शुभकामना भेजी है! देखने के लिए लिंक खोलें:`;
+        }
+        return `✨ ${sender} sent you a magical 3D Happy New Year 2027 greeting! Tap to open your surprise:`;
+      }
+
+      async function copyGeneratedLink() {
+        const link = dom.generatedUrlInput.value;
+        if (!link) return;
+
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(link);
+            showToast(t('toastCopied'));
+            return;
+          }
+        } catch (e) {
+          // Fall back to execCommand below
+        }
+
+        try {
+          dom.generatedUrlInput.select();
+          dom.generatedUrlInput.setSelectionRange(0, 99999);
+          const ok = document.execCommand('copy');
+          if (ok) {
+            showToast(t('toastCopied'));
+          } else {
+            showToast(t('toastCopyFail'), 'fa-circle-exclamation');
+          }
+        } catch (e) {
+          showToast(t('toastCopyFail'), 'fa-circle-exclamation');
+        }
+      }
+
+      function openSocialShare(platform) {
+        const link = dom.generatedUrlInput.value || buildShareableUrl();
+        const text = getShareText();
+        const fullText = `${text} ${link}`;
+        let shareUrl = '';
+
+        if (platform === 'whatsapp') {
+          shareUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(fullText)}`;
+        } else if (platform === 'facebook') {
+          shareUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(link)}`;
+        } else if (platform === 'telegram') {
+          shareUrl = `https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(text)}`;
+        } else if (platform === 'x') {
+          shareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(link)}`;
+        }
+
+        if (shareUrl) {
+          window.open(shareUrl, '_blank', 'noopener,noreferrer');
+        }
+      }
+
+      /* ======================================================================
+         13. PIN-PROTECTED SETTINGS, INSTAGRAM & 1-MINUTE POPUP HANDLERS
+         ====================================================================== */
+      function openSettingsModal() {
+        dom.settingsPinInput.value = '';
+        dom.pinErrorMsg.classList.add('hidden');
+        dom.settingsPinStep.classList.remove('hidden');
+        dom.settingsLinksStep.classList.add('hidden');
+        dom.settingsModal.classList.remove('hidden');
+        setTimeout(() => dom.settingsPinInput.focus(), 100);
+      }
+
+      function closeSettingsModal() {
+        dom.settingsModal.classList.add('hidden');
+        dom.settingsPinInput.value = '';
+        dom.pinErrorMsg.classList.add('hidden');
+      }
+
+      function verifySettingsPin() {
+        const entered = dom.settingsPinInput.value.trim();
+        if (entered === CONFIG.SETTINGS_PIN) {
+          dom.pinErrorMsg.classList.add('hidden');
+          dom.settingsPinStep.classList.add('hidden');
+          dom.settingsLinksStep.classList.remove('hidden');
+          dom.settingInstagramInput.value = safeStorageGet(CONFIG.STORAGE_KEYS.INSTAGRAM_URL, '');
+          dom.settingYoutubeInput.value = safeStorageGet(CONFIG.STORAGE_KEYS.YOUTUBE_URL, '');
+          setTimeout(() => dom.settingInstagramInput.focus(), 100);
+        } else {
+          dom.pinErrorMsg.classList.remove('hidden');
+          dom.settingsPinInput.value = '';
+          dom.settingsPinInput.focus();
+        }
+      }
+
+      function saveSocialLinks() {
+        const rawInsta = dom.settingInstagramInput.value.trim();
+        const rawYt = dom.settingYoutubeInput.value.trim();
+
+        const cleanInsta = rawInsta ? normalizeExternalUrl(rawInsta) : '';
+        const cleanYt = rawYt ? normalizeExternalUrl(rawYt) : '';
+
+        safeStorageSet(CONFIG.STORAGE_KEYS.INSTAGRAM_URL, cleanInsta);
+        safeStorageSet(CONFIG.STORAGE_KEYS.YOUTUBE_URL, cleanYt);
+
+        closeSettingsModal();
+        showToast(t('toastLinksSaved'));
+      }
+
+      function handlePublicInstagramClick() {
+        const savedInsta = safeStorageGet(CONFIG.STORAGE_KEYS.INSTAGRAM_URL, '').trim();
+        if (!savedInsta) {
+          showToast(t('toastNoInstaLink'), 'fa-circle-exclamation');
+          return;
+        }
+        const targetUrl = normalizeExternalUrl(savedInsta);
+        window.open(targetUrl, '_blank', 'noopener,noreferrer');
+      }
+
+      function initOneMinuteInstagramPopup() {
+        setTimeout(() => {
+          dom.persistentInstaPopup.classList.remove('hidden');
+        }, CONFIG.POPUP_DELAY_MS);
+      }
+
+      /* ======================================================================
+         14. LANGUAGE SWITCHING & EDITOR SYNC
+         ====================================================================== */
+      function applyLanguage(lang) {
+        state.lang = lang === 'hi' ? 'hi' : 'en';
+        safeStorageSet(CONFIG.STORAGE_KEYS.LANG, state.lang);
+        document.documentElement.lang = state.lang;
+        dom.langLabel.textContent = state.lang === 'en' ? 'हिन्दी' : 'English';
+
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (key) {
+            el.textContent = t(key);
+          }
+        });
+
+        if (state.isRecipientMode) {
+          dom.stageEyebrow.textContent = t('sharedGreetingBadge');
+        } else {
+          dom.stageEyebrow.textContent = t('livePreviewBadge');
+        }
+
+        if (!state.name) {
+          render3DName('', false);
+        }
+
+        MusicPlayer.updateUI();
+        renderLocalHistory();
+
+        const visits = safeStorageGet(CONFIG.STORAGE_KEYS.VISITS, '1');
+        dom.localVisitCounter.textContent = `${t('visitsLabel')} ${visits}`;
+      }
+
+      function syncEditorControlsWithState() {
+        dom.nameInput.value = state.name;
+        dom.nameCharCount.textContent = `${state.name.length} / ${CONFIG.MAX_NAME_LENGTH}`;
+
+        dom.msgInput.value = state.message;
+        dom.msgCharCount.textContent = `${state.message.length} / ${CONFIG.MAX_MSG_LENGTH}`;
+
+        dom.templateGrid.querySelectorAll('.template-card').forEach((card) => {
+          const isMatch = card.getAttribute('data-template') === state.theme;
+          card.classList.toggle('selected', isMatch);
+          card.setAttribute('aria-checked', String(isMatch));
+        });
+
+        dom.fwStyleGroup.querySelectorAll('.style-pill').forEach((pill) => {
+          pill.classList.toggle('selected', pill.getAttribute('data-fw') === state.fwStyle);
+        });
+      }
+
+      /* ======================================================================
+         15. EVENT LISTENERS BINDING
+         ====================================================================== */
+      function bindEvents() {
+        dom.langToggleBtn.addEventListener('click', () => {
+          applyLanguage(state.lang === 'en' ? 'hi' : 'en');
+        });
+
+        dom.topMusicBtn.addEventListener('click', MusicPlayer.togglePlay);
+        dom.audioPlayBtn.addEventListener('click', MusicPlayer.togglePlay);
+        dom.audioMuteBtn.addEventListener('click', MusicPlayer.toggleMute);
+        dom.audioVolume.addEventListener('input', (e) => MusicPlayer.setVolume(e.target.value));
+
+        dom.nameInput.addEventListener('input', (e) => {
+          state.name = e.target.value.slice(0, CONFIG.MAX_NAME_LENGTH);
+          dom.nameCharCount.textContent = `${state.name.length} / ${CONFIG.MAX_NAME_LENGTH}`;
+          if (state.name.trim().length > 0) {
+            dom.nameErrorMsg.classList.add('hidden');
+          }
+          render3DName(state.name, false);
+        });
+
+        dom.templateGrid.addEventListener('click', (e) => {
+          const card = e.target.closest('.template-card');
+          if (!card) return;
+          const selected = card.getAttribute('data-template');
+          if (!CONFIG.SUPPORTED_THEMES.includes(selected)) return;
+
+          state.theme = selected;
+          syncEditorControlsWithState();
+          updateStagePreview(false);
+          FireworksEngine.burstCelebration();
+        });
+
+        dom.fwStyleGroup.addEventListener('click', (e) => {
+          const pill = e.target.closest('.style-pill');
+          if (!pill) return;
+          const fw = pill.getAttribute('data-fw');
+          if (!CONFIG.SUPPORTED_FIREWORKS.includes(fw)) return;
+
+          state.fwStyle = fw;
+          syncEditorControlsWithState();
+          FireworksEngine.burstCelebration();
+        });
+
+        dom.presetChips.addEventListener('click', (e) => {
+          const chip = e.target.closest('.preset-chip');
+          if (!chip) return;
+          const key = chip.getAttribute('data-preset');
+          if (MESSAGE_PRESETS[key]) {
+            state.message = MESSAGE_PRESETS[key];
+            dom.msgInput.value = state.message;
+            dom.msgCharCount.textContent = `${state.message.length} / ${CONFIG.MAX_MSG_LENGTH}`;
+            dom.msgErrorMsg.classList.add('hidden');
+            updateStagePreview(false);
+          }
+        });
+
+        dom.msgInput.addEventListener('input', (e) => {
+          state.message = e.target.value.slice(0, CONFIG.MAX_MSG_LENGTH);
+          dom.msgCharCount.textContent = `${state.message.length} / ${CONFIG.MAX_MSG_LENGTH}`;
+          if (state.message.trim().length > 0) {
+            dom.msgErrorMsg.classList.add('hidden');
+          }
+          updateStagePreview(false);
+        });
+
+        dom.generateWishBtn.addEventListener('click', () => {
+          const cleanName = sanitizeText(dom.nameInput.value, CONFIG.MAX_NAME_LENGTH);
+          const cleanMsg = sanitizeText(dom.msgInput.value, CONFIG.MAX_MSG_LENGTH);
+
+          let hasError = false;
+          if (!cleanName) {
+            dom.nameErrorText.textContent = t('errEmptyName');
+            dom.nameErrorMsg.classList.remove('hidden');
+            dom.nameInput.focus();
+            hasError = true;
+          }
+          if (!cleanMsg) {
+            dom.msgErrorText.textContent = t('errEmptyMsg');
+            dom.msgErrorMsg.classList.remove('hidden');
+            if (!hasError) dom.msgInput.focus();
+            hasError = true;
+          }
+          if (hasError) return;
+
+          state.name = cleanName;
+          state.message = cleanMsg;
+          state.generatedUrl = buildShareableUrl();
+
+          try {
+            window.history.replaceState({}, '', state.generatedUrl);
+          } catch (e) {
+            // Ignore in restricted WebViews
+          }
+
+          dom.generatedUrlInput.value = state.generatedUrl;
+          dom.shareCard.classList.remove('hidden');
+
+          if (window.location.protocol === 'file:') {
+            dom.fileProtocolWarning.classList.remove('hidden');
+          } else {
+            dom.fileProtocolWarning.classList.add('hidden');
+          }
+
+          saveWishToLocalHistory({
+            name: state.name,
+            theme: state.theme,
+            fwStyle: state.fwStyle,
+            message: state.message,
+            url: state.generatedUrl,
+            createdAt: Date.now()
+          });
+
+          updateStagePreview(true);
+          FireworksEngine.burstCelebration();
+          showToast(t('toastCreated'));
+          dom.shareCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+
+        dom.replayAnimBtn.addEventListener('click', () => {
+          updateStagePreview(true);
+          FireworksEngine.burstCelebration();
+          showToast(t('toastReplayed'), 'fa-rotate-right');
+        });
+
+        dom.fullscreenBtn.addEventListener('click', () => {
+          document.body.classList.add('celebration-fullscreen');
+          updateStagePreview(true);
+          FireworksEngine.burstCelebration();
+          if (document.documentElement.requestFullscreen) {
+            document.documentElement.requestFullscreen().catch(() => {});
+          }
+        });
+
+        dom.exitFullscreenBtn.addEventListener('click', () => {
+          document.body.classList.remove('celebration-fullscreen');
+          if (document.fullscreenElement && document.exitFullscreen) {
+            document.exitFullscreen().catch(() => {});
+          }
+        });
+
+        document.addEventListener('fullscreenchange', () => {
+          if (!document.fullscreenElement) {
+            document.body.classList.remove('celebration-fullscreen');
+          }
+        });
+
+        dom.createOwnWishBtn.addEventListener('click', switchToEditorMode);
+
+        dom.copyLinkBtn.addEventListener('click', copyGeneratedLink);
+        dom.shareWhatsappBtn.addEventListener('click', () => openSocialShare('whatsapp'));
+        dom.shareFacebookBtn.addEventListener('click', () => openSocialShare('facebook'));
+        dom.shareTelegramBtn.addEventListener('click', () => openSocialShare('telegram'));
+        dom.shareXBtn.addEventListener('click', () => openSocialShare('x'));
+
+        dom.nativeShareBtn.addEventListener('click', async () => {
+          const link = dom.generatedUrlInput.value || buildShareableUrl();
+          if (navigator.share) {
+            try {
+              await navigator.share({
+                title: 'Happy New Year 2027 ✨',
+                text: getShareText(),
+                url: link
+              });
+            } catch (e) {
+              // User dismissed share sheet
+            }
+          } else {
+            copyGeneratedLink();
+          }
+        });
+
+        dom.clearHistoryBtn.addEventListener('click', () => {
+          safeStorageSet(CONFIG.STORAGE_KEYS.HISTORY, '[]');
+          renderLocalHistory();
+          showToast(t('toastCleared'), 'fa-trash-can');
+        });
+
+        dom.publicInstagramBtn.addEventListener('click', handlePublicInstagramClick);
+        dom.popupInstagramBtn.addEventListener('click', handlePublicInstagramClick);
+        dom.openSettingsBtn.addEventListener('click', openSettingsModal);
+        dom.closeSettingsBtn.addEventListener('click', closeSettingsModal);
+        dom.verifyPinBtn.addEventListener('click', verifySettingsPin);
+        dom.saveSocialLinksBtn.addEventListener('click', saveSocialLinks);
+
+        dom.settingsPinInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            verifySettingsPin();
+          }
+        });
+
+        dom.settingsModal.addEventListener('click', (e) => {
+          if (e.target === dom.settingsModal) {
+            closeSettingsModal();
+          }
+        });
+      }
+
+      /* ======================================================================
+         16. INITIALIZATION & DETERMINISTIC LOADING SCREEN
+         ====================================================================== */
+      function initApp() {
+        requestAnimationFrame(() => {
+          dom.loaderFill.style.width = '55%';
+        });
+
+        const savedLang = safeStorageGet(CONFIG.STORAGE_KEYS.LANG, 'en');
+        state.lang = savedLang === 'hi' ? 'hi' : 'en';
+
+        initAmbientStars();
+        initCountdown();
+        initLocalVisitorCounter();
+        bindEvents();
+        initOneMinuteInstagramPopup();
+
+        const hasSharedWish = parseIncomingUrl();
+        applyLanguage(state.lang);
+
+        if (hasSharedWish) {
+          activateRecipientView();
+        } else {
+          syncEditorControlsWithState();
+          updateStagePreview(true);
+        }
+
+        renderLocalHistory();
+        FireworksEngine.start();
+
+        setTimeout(() => {
+          dom.loaderFill.style.width = '100%';
+          setTimeout(() => {
+            dom.loadingScreen.classList.add('fade-out');
+            setTimeout(() => dom.loadingScreen.remove(), 600);
+          }, 220);
+        }, 380);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initApp);
+      } else {
+        initApp();
+      }
+    })();
+  </script>
+</body>
+</html>
